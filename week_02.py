@@ -19,7 +19,6 @@ def choose_difficulty():
         case "2":
             print("You selected Normal!")
             return 100
-
         case "3":
             print("You selected Hard!")
             return 50
