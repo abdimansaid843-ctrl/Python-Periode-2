@@ -1,12 +1,14 @@
 # Assignment 1 - Restaurant ordering program - Abdirahman
 #
-# GOAL: menu dict with prices, toon_menu() + doe_bestelling(), while-loop
-# with main menu 1/2/3, welcome message, invalid input.
-# The customer sees a welcome message, then the main menu over and over,
-# until they choose option 3 to quit.
+# WHAT THIS FILE DOES:
+# The customer gets a welcome message, then sees this menu over and over:
+#   1 = show the food list
+#   2 = order a dish
+#   3 = quit the program
+# Typing garbage? It says "invalid" and shows the menu again.
 
-# comment = text python ignores
-# dict = key/value pairs | key = dish, value = price
+# A comment = a note for humans. Python skips these lines.
+# A dict = a list of named slots. Key = dish name, value = the price.
 menu = {
     "pizza": 12.50,
     "soep": 6.00,
@@ -15,27 +17,30 @@ menu = {
     "ijs": 4.50
 }
 
-# def = make a function (a named piece of code you can call later)
+# def = "make a function". A function = a chunk of code saved under a name,
+# so you can reuse it just by calling that name. (The other functions below
+# work the same way, no need to explain again.)
 def toon_menu():
     print("\n========== MENU ==========")  # print = show text on screen
-    # loop through every dish with its price
-    for gerecht, prijs in menu.items():
-        # f-string = put values in text | {:<12} pad right, {:>6.2f} = 2 decimals
+    for gerecht, prijs in menu.items():  # go through every dish + its price
+        # f-string = text with holes you drop values into.
+        # {:<12} = pad the name to 12 spaces | {:>6.2f} = price with 2 decimals
         print(f"{gerecht:<12} EUR {prijs:>6.2f}")
     print("==========================")
 
-def doe_bestelling():  # def explained above
+def doe_bestelling():  # (def explained above)
     print("\nWat wilt u bestellen?")
-    # input = wait for typing | strip = remove spaces | lower = lowercase
+    # input = let the user type something | strip = cut off spaces
+    # lower = make everything lowercase, so "Pizza" = "pizza"
     naam = input("Typ de naam van het gerecht: ").strip().lower()
 
-    if naam in menu:  # "in" = does this key exist?
-        prijs = menu[naam]  # get the price of this dish
+    if naam in menu:  # "in" = is this dish in the dict?
+        prijs = menu[naam]  # grab the price of that dish
         print(f"Het gerecht '{naam}' wordt besteld, de prijs is EUR {prijs:.2f}.")
-    else:  # else = if not
+    else:  # else = if it's NOT in there
         print(f"Het gerecht '{naam}' bestaat helaas niet op het menu.")
 
-def toon_hoofdmenu():  # def explained above
+def toon_hoofdmenu():  # (def explained above)
     print("\n--- HOOFDMENU ---")
     print("1 - toon het menu")
     print("2 - doe een bestelling")
@@ -47,23 +52,23 @@ print("=" * 42)
 print("  Welkom bij Restaurant Abdirahman!")
 print("=" * 42)
 
-# while True = loop forever (until break)
+# while True = repeat forever. The break below is the only way out.
 while True:
 
     toon_hoofdmenu()
     keuze = input("Wat wilt u doen? (1/2/3): ").strip()
 
-    # match = check the input, each case = one option
+    # match = see what the user typed, jump to the matching case
     match keuze:
-        case "1":  # show the menu
+        case "1":  # choice 1 = show the menu
             toon_menu()
 
-        case "2":  # place an order
+        case "2":  # choice 2 = order a dish
             doe_bestelling()
 
-        case "3":  # quit
+        case "3":  # choice 3 = quit
             print("Bedankt voor uw bestelling en tot ziens bij Restaurant Abdirahman!")
-            break  # break = exit the loop, program ends
+            break  # break = jump out of the loop, program ends
 
-        case _:  # _ = anything else = invalid input
+        case _:  # _ = "anything else" = invalid input
             print("Ongeldige invoer! Voer een geldig cijfer in (1, 2 of 3).")
